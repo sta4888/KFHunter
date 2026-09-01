@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  # Сервис базы данных PostgreSQL
+  db:
+    image: postgres:16-alpine
+    container_name: parser_db
+    restart: always
+    environment:
+      POSTGRES_USER: parser_user
+      POSTGRES_PASSWORD: parser_password
+      POSTGRES_DB: parser_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U parser_user -d parser_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # Сервис вашего Python-парсера
+  app:
+    build: .
+    container_name: parser_app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://parser_user:parser_password@db:5432/parser_db
+      # TELEGRAM_BOT_TOKEN: "your_token_here"
+
+volumes:
+  postgres_data:

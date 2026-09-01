@@ -1,0 +1,6 @@
+sqlalchemy
+pydantic
+aiogram
+playwright
+requests
+psycopg2-binary
