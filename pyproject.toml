@@ -3,4 +3,10 @@ name = "kfhunter"
 version = "0.1.0"
 description = "Add your description here"
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "curl-cffi>=0.16.3",
+    "httpx[http2]>=0.28.1",
+    "python-dotenv>=1.2.4",
+    "requests>=2.34.2",
+]

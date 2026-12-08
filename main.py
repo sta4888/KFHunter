@@ -1,18 +1,18 @@
+import json
 import os
-import time
-from sqlalchemy import create_engine, text
+from pprint import pprint
+from dotenv import load_dotenv
 
-DATABASE_URL = os.getenv("DATABASE_URL")
+load_dotenv()
 
-engine = create_engine(DATABASE_URL)
+from infrastructure.sports_api_client import SportsApiClient
 
-def main():
-    print("Проверка подключения к PostgreSQL...")
-    with engine.connect() as connection:
-        result = connection.execute(text("SELECT version();"))
-        print(f"Подключено к: {result.scalar()}")
+MAIN_URL = os.getenv("MAIN_URL", "")
+URL_SUB = os.getenv("URL_SUB", "")
 
-    print("Парсер готов к работе!")
+raw = os.getenv("PARAMS", "{}")
+filters = json.loads(raw)
 
-if __name__ == "__main__":
-    main()
+if __name__ == '__main__':
+    client = SportsApiClient()
+    pprint(client.get_line_matches(MAIN_URL + URL_SUB, filters))
